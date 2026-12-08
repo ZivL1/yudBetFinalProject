@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.material.navigation.NavigationBarView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -25,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private FirebaseFirestore db = FirebaseFirestore.getInstance();;
     String USER_COLLECTION_NAME = "users";
     Button logout;
+    NavigationBarView navBar;
 
     @Override  
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,16 +39,18 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        logout = findViewById(R.id.btnLogOut);
-        logout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                mAuth.signOut();
-                startActivity(new Intent(MainActivity.this, UserAuthActivity.class));
-                finish();
-            }
-        });
+        initviews();
+        initListeners();
 
+
+    }
+
+    private void initListeners() {
+
+    }
+
+    private void initviews() {
+        navBar = findViewById(R.id.bottom_navigation);
     }
 
     @Override
