@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121214">
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:background="#1E1E24"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvTopBarTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Album"
+            android:textColor="#F9FAFB"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Scrollable Form Container -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Album Cover Placeholder -->
+            <ImageView
+                android:id="@+id/ivAlbumCover"
+                android:layout_width="180dp"
+                android:layout_height="180dp"
+                android:layout_gravity="center_horizontal"
+                android:background="#1E1E24"
+                android:contentDescription="Album cover image"
+                android:padding="48dp"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_gallery"
+                app:tint="#9CA3AF" />
+
+            <!-- Blue "Upload Image" Trigger -->
+            <TextView
+                android:id="@+id/tvUploadImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="24dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp"
+                android:text="Upload image"
+                android:textColor="#3B82F6"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Album Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Album Name"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etAlbumName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
+                android:background="#1E1E24"
+                android:hint="Enter album name"
+                android:inputType="textCapWords"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F9FAFB"
+                android:textColorHint="#9CA3AF"
+                android:textSize="14sp" />
+
+            <!-- Release Date (Trigger for DatePicker) -->
+            <!-- Release Date -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Release Date"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="#1E1E24"
+                android:gravity="center">
+
+                <DatePicker
+                    android:id="@+id/dpReleaseDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:calendarViewShown="false"
+                    android:datePickerMode="spinner"
+                    android:theme="@style/CustomDatePickerTheme" />
+
+            </LinearLayout>
+
+            <!-- Genres -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Genres"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etGenres"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
+                android:background="#1E1E24"
+                android:hint="e.g., Rock, Indie, Alternative"
+                android:inputType="textCapWords"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F9FAFB"
+                android:textColorHint="#9CA3AF"
+                android:textSize="14sp" />
+
+            <!-- Number of Songs -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Number of Songs"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etNumberOfSongs"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
+                android:background="#1E1E24"
+                android:hint="Enter number of tracks"
+                android:inputType="number"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F9FAFB"
+                android:textColorHint="#9CA3AF"
+                android:textSize="14sp" />
+
+            <!-- Record Label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Record Label"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etRecordLabel"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
+                android:background="#1E1E24"
+                android:hint="Enter record label"
+                android:inputType="textCapWords"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F9FAFB"
+                android:textColorHint="#9CA3AF"
+                android:textSize="14sp" />
+
+            <!-- Spotify Link -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Spotify Link"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSpotifyLink"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
+                android:background="#1E1E24"
+                android:hint="https://open.spotify.com/album/..."
+                android:inputType="textUri"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F9FAFB"
+                android:textColorHint="#9CA3AF"
+                android:textSize="14sp" />
+
+            <!-- Apple Music Link -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Apple Music Link"
+                android:textColor="#F9FAFB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etAppleMusicLink"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="28dp"
+                android:background="#1E1E24"
+                android:hint="https://music.apple.com/album/..."
+                android:inputType="textUri"
+                android:paddingHorizontal="16dp"
+                android:textColor="#F9FAFB"
+                android:textColorHint="#9CA3AF"
+                android:textSize="14sp" />
+
+            <!-- Submit Button -->
+            <Button
+                android:id="@+id/btnSaveAlbum"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Save Album"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="#7C3AED"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

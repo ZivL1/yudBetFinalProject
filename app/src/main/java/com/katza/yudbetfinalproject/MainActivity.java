@@ -1,5 +1,7 @@
 package com.katza.yudbetfinalproject;
 
+import static android.view.View.VISIBLE;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -23,9 +25,9 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 public class MainActivity extends AppCompatActivity {
     private FirebaseAuth mAuth = FirebaseAuth.getInstance();
-    private FirebaseFirestore db = FirebaseFirestore.getInstance();;
+    private FirebaseFirestore db = FirebaseFirestore.getInstance();
     String USER_COLLECTION_NAME = "users";
-    Button logout;
+    Button btnAddAlbum;
     NavigationBarView navBar;
 
     @Override  
@@ -46,18 +48,23 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initListeners() {
-
+        btnAddAlbum.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, addAlbumActivity.class));
+            }
+        });
     }
 
     private void initviews() {
         navBar = findViewById(R.id.bottom_navigation);
+        btnAddAlbum = findViewById(R.id.btnAddAlbum);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
         checkRegister();
-
     }
 
     private void checkRegister() {
@@ -67,6 +74,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
             return;
+
         }
         String uid = currentUser.getUid();
         db.collection(USER_COLLECTION_NAME) // or "users"
@@ -79,12 +87,15 @@ public class MainActivity extends AppCompatActivity {
                             startActivity(new Intent(MainActivity.this, UserAuthNextActivity.class));
                             finish();
                         }
+                        if (documentSnapshot.getBoolean("isBand")){
+                            btnAddAlbum.setVisibility(VISIBLE);
+                        }
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
-                        Toast.makeText(MainActivity.this, "(Failed to check user data", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, "Failed to check user data", Toast.LENGTH_SHORT).show();
                     }
                 });
 

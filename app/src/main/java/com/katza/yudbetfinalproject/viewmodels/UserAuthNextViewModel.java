@@ -13,7 +13,6 @@ import java.util.Map;
 public class UserAuthNextViewModel extends ViewModel {
 
     private final AuthProfileRepository repository = AuthProfileRepository.getInstance();
-
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>("");
     private final MutableLiveData<Boolean> saveSuccess = new MutableLiveData<>(false);
 
