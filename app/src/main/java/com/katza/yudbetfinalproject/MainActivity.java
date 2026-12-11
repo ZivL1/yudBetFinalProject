@@ -14,6 +14,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -22,6 +26,12 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.katza.yudbetfinalproject.adapters.AlbumAdapter;
+import com.katza.yudbetfinalproject.callbacks.OnAlbumClickListener;
+import com.katza.yudbetfinalproject.models.Album;
+import com.katza.yudbetfinalproject.viewmodels.LoadAlbumViewModel;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private FirebaseAuth mAuth = FirebaseAuth.getInstance();
@@ -29,6 +39,9 @@ public class MainActivity extends AppCompatActivity {
     String USER_COLLECTION_NAME = "users";
     Button btnAddAlbum;
     NavigationBarView navBar;
+    RecyclerView rvAlbums;
+    AlbumAdapter albumAdapter;
+    LoadAlbumViewModel albumViewModel; //
 
     @Override  
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,9 +55,34 @@ public class MainActivity extends AppCompatActivity {
         });
 
         initviews();
+        setupRecyclerView();
+        setupViewModel();
         initListeners();
 
 
+    }
+
+    private void setupViewModel() {
+        albumViewModel = new ViewModelProvider(this).get(LoadAlbumViewModel.class);
+        albumViewModel.getAlbums().observe(this, new Observer<List<Album>>() {
+            @Override
+            public void onChanged(List<Album> albums) {
+                albumAdapter.setAlbums(albums);
+            }
+        });
+    }
+
+    private void setupRecyclerView() {
+        rvAlbums.setLayoutManager(new LinearLayoutManager(this));
+        albumAdapter = new AlbumAdapter(new OnAlbumClickListener() {
+            @Override
+            public void onAlbumClick(Album album) {
+                Intent intent = new Intent(MainActivity.this, ViewAlbumActivity.class);
+                intent.putExtra("ALBUM_DATA", album);
+                startActivity(intent);
+            }
+        });
+        rvAlbums.setAdapter(albumAdapter);
     }
 
     private void initListeners() {
@@ -52,6 +90,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(MainActivity.this, addAlbumActivity.class));
+                //startActivity(new Intent(MainActivity.this, ViewAlbumActivity.class));
             }
         });
     }
@@ -59,12 +98,16 @@ public class MainActivity extends AppCompatActivity {
     private void initviews() {
         navBar = findViewById(R.id.bottom_navigation);
         btnAddAlbum = findViewById(R.id.btnAddAlbum);
+        rvAlbums = findViewById(R.id.rvAlbums);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
         checkRegister();
+        if (albumViewModel != null) {
+            albumViewModel.loadAlbums(); // Refreshes the list when returning from addAlbumActivity
+        }
     }
 
     private void checkRegister() {

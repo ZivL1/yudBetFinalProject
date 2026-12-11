@@ -10,7 +10,11 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 import com.katza.yudbetfinalproject.models.Album;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class AlbumRepository {
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -53,6 +57,33 @@ public class AlbumRepository {
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         errorMessage.setValue(e.getMessage());
+                    }
+                });
+    }
+    public void fetchAllAlbums(MutableLiveData<List<Album>> albumsLiveData) {
+        db.collection("albums")
+                .get()
+                .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                        List<Album> albumList = new ArrayList<>();
+                        for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
+                            Album album = doc.toObject(Album.class);
+                            if (album != null) {
+                                // Ensure albumId matches the Firestore document ID
+                                if (album.getAlbumId() == null || album.getAlbumId().isEmpty()) {
+                                    album.setAlbumId(doc.getId());
+                                }
+                                albumList.add(album);
+                            }
+                        }
+                        albumsLiveData.setValue(albumList);
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        albumsLiveData.setValue(new ArrayList<>());
                     }
                 });
     }

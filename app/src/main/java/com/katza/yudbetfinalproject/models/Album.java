@@ -1,8 +1,9 @@
 package com.katza.yudbetfinalproject.models;
 
 import java.util.List;
+import java.io.Serializable;
 
-public class Album {
+public class Album implements Serializable {
     private List<String> genres;
     private int numberOfSongs;
     private String appleMusicLink, imageUrl,spotifyLink,recordLabel,releaseDate,albumName,bandId,albumId,bandName;
