@@ -60,7 +60,7 @@ public class AlbumRepository {
                     }
                 });
     }
-    public void fetchAllAlbums(MutableLiveData<List<Album>> albumsLiveData) {
+    public void fetchAllAlbums(MutableLiveData<List<Album>> albumsLiveData, MutableLiveData<Boolean> isLoading, MutableLiveData<String> errorMessage) {
         db.collection("albums")
                 .get()
                 .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
@@ -78,12 +78,14 @@ public class AlbumRepository {
                             }
                         }
                         albumsLiveData.setValue(albumList);
+                        isLoading.setValue(false);
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         albumsLiveData.setValue(new ArrayList<>());
+                        isLoading.setValue(false);
                     }
                 });
     }

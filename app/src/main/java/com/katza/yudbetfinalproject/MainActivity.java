@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -41,7 +42,8 @@ public class MainActivity extends AppCompatActivity {
     NavigationBarView navBar;
     RecyclerView rvAlbums;
     AlbumAdapter albumAdapter;
-    LoadAlbumViewModel albumViewModel; //
+    LoadAlbumViewModel albumViewModel;
+    ProgressBar progressBar;
 
     @Override  
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +70,24 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onChanged(List<Album> albums) {
                 albumAdapter.setAlbums(albums);
+            }
+        });
+        albumViewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if (Boolean.TRUE.equals(aBoolean)) {
+                    progressBar.setVisibility(View.VISIBLE);
+                } else {
+                    progressBar.setVisibility(View.GONE);
+                }
+            }
+        });
+        albumViewModel.getErrorMessage().observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String error) {
+                if (error != null && !error.isEmpty()) {
+                    Toast.makeText(MainActivity.this, error, Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
@@ -99,6 +119,7 @@ public class MainActivity extends AppCompatActivity {
         navBar = findViewById(R.id.bottom_navigation);
         btnAddAlbum = findViewById(R.id.btnAddAlbum);
         rvAlbums = findViewById(R.id.rvAlbums);
+        progressBar = findViewById(R.id.progressBarMain);
     }
 
     @Override

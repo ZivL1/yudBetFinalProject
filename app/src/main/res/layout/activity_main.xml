@@ -212,6 +212,15 @@
         </LinearLayout>
 
 
+        <ProgressBar
+            android:id="@+id/progressBarMain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginVertical="12dp"
+            android:indeterminateTint="#7C3AED"
+            android:visibility="gone" />
+
         <!-- Albums RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvAlbums"
@@ -222,6 +231,7 @@
             android:paddingBottom="16dp" />
 
     </LinearLayout>
+
 
     <!-- Bottom Navigation Bar -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
