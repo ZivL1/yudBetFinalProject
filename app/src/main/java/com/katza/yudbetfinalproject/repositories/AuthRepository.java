@@ -9,6 +9,8 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.katza.yudbetfinalproject.callbacks.AuthCallBack;
+
 
 public class AuthRepository {
 
@@ -26,16 +28,12 @@ public class AuthRepository {
         return instance;
     }
 
-    public interface AuthCallback {
-        void onSuccess();
-        void onError(String message);
-    }
 
     public boolean isUserLoggedIn() {
         return mAuth.getCurrentUser() != null;
     }
 
-    public void login(String email, String password, AuthCallback callback) {
+    public void login(String email, String password, AuthCallBack callback) {
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(new OnSuccessListener<AuthResult>() {
                     @Override
@@ -46,7 +44,7 @@ public class AuthRepository {
                 .addOnFailureListener(e -> callback.onError("Email or password are incorrect"));
     }
 
-    public void register(String email, String password, AuthCallback callback) {
+    public void register(String email, String password, AuthCallBack callback) {
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener(new OnSuccessListener<AuthResult>() {
                     @Override

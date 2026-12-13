@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import com.katza.yudbetfinalproject.repositories.AuthRepository;
+import com.katza.yudbetfinalproject.callbacks.AuthCallBack;
 
 public class AuthViewModel extends ViewModel {
 
@@ -37,7 +38,7 @@ public class AuthViewModel extends ViewModel {
 
         uiState.setValue(new AuthUiState("", null));
 
-        repository.login(email, password, new AuthRepository.AuthCallback() {
+        repository.login(email, password, new AuthCallBack() {
             @Override
             public void onSuccess() {
                 uiState.postValue(new AuthUiState("", "MAIN"));
@@ -62,7 +63,7 @@ public class AuthViewModel extends ViewModel {
 
         uiState.setValue(new AuthUiState("", null));
 
-        repository.register(email, password, new AuthRepository.AuthCallback() {
+        repository.register(email, password, new AuthCallBack() {
             @Override
             public void onSuccess() {
                 String destination = "BAND".equals(accountType) ? "BAND_NEXT" : "USER_NEXT";
