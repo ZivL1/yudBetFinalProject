@@ -22,10 +22,11 @@ public class AlbumRepository {
     private static final String ALBUMS_COLLECTION = "albums";
     private static final String USERS_COLLECTION = "users";
 
-    public void addAlbum(Album album, MutableLiveData<Boolean> isSuccess, MutableLiveData<String> errorMessage) {
+    public void addAlbum(Album album, MutableLiveData<Boolean> isSuccess,MutableLiveData<Boolean> isLoading, MutableLiveData<String> errorMessage) {
         FirebaseUser user = mAuth.getCurrentUser();
         if (user == null) {
             errorMessage.setValue("User not logged in");
+            isLoading.setValue(false);
             return;
         }
 
@@ -49,14 +50,29 @@ public class AlbumRepository {
                         album.setBandName(bandName);
 
                         newAlbumRef.set(album)
-                                .addOnSuccessListener(unused -> isSuccess.setValue(true))
-                                .addOnFailureListener(e -> errorMessage.setValue(e.getMessage()));
+                                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                    @Override
+                                    public void onSuccess(Void unused) {
+                                        isSuccess.setValue(true);
+                                        isLoading.setValue(false);
+                                        errorMessage.setValue("");
+                                    }
+                                })
+                                .addOnFailureListener(new OnFailureListener() {
+                                    @Override
+                                    public void onFailure(@NonNull Exception e) {
+                                        errorMessage.setValue(e.getMessage());
+                                        isLoading.setValue(false);
+                                    }
+                                });
+
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         errorMessage.setValue(e.getMessage());
+                        isLoading.setValue(false);
                     }
                 });
     }
@@ -79,6 +95,7 @@ public class AlbumRepository {
                         }
                         albumsLiveData.setValue(albumList);
                         isLoading.setValue(false);
+                        errorMessage.setValue("");
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
@@ -86,6 +103,7 @@ public class AlbumRepository {
                     public void onFailure(@NonNull Exception e) {
                         albumsLiveData.setValue(new ArrayList<>());
                         isLoading.setValue(false);
+                        errorMessage.setValue(e.getMessage());
                     }
                 });
     }

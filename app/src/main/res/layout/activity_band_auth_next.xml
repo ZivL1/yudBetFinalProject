@@ -201,11 +201,12 @@
             android:layout_height="50dp"
             android:layout_marginBottom="24dp"
             android:background="#1E1E24"
-            android:hint="Example: Rock, Pop"
+            android:hint="example: spotify.com"
             android:paddingHorizontal="16dp"
             android:textColor="#F9FAFB"
             android:textColorHint="#9CA3AF"
             android:textSize="14sp"
+            android:inputType="textUri"
             />
 
         <Button

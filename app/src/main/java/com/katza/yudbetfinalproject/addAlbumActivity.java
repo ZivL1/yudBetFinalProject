@@ -1,5 +1,8 @@
 package com.katza.yudbetfinalproject;
 
+import static android.view.View.GONE;
+import static android.view.View.VISIBLE;
+
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.View;
@@ -7,6 +10,7 @@ import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.katza.yudbetfinalproject.utils.ImageUtils;
@@ -33,6 +38,7 @@ public class addAlbumActivity extends AppCompatActivity {
     private Button btnSaveAlbum;
     private AddAlbumViewModel viewModel;
     private String encodedImageBase64 = "";
+    ProgressBar progressBar;
 
     private final ActivityResultLauncher<String> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
@@ -83,6 +89,7 @@ public class addAlbumActivity extends AppCompatActivity {
         etSpotifyLink = findViewById(R.id.etSpotifyLink);
         etAppleMusicLink = findViewById(R.id.etAppleMusicLink);
         btnSaveAlbum = findViewById(R.id.btnSaveAlbum);
+        progressBar = findViewById(R.id.progressBarAdd);
     }
 
     private void initListeners() {
@@ -119,16 +126,31 @@ public class addAlbumActivity extends AppCompatActivity {
     }
 
     private void observeViewModel() {
-        viewModel.getIsSuccess().observe(this, success -> {
-            if (Boolean.TRUE.equals(success)) {
-                Toast.makeText(this, "Album added successfully!", Toast.LENGTH_SHORT).show();
-                finish();
+        viewModel.getIsSuccess().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean success) {
+                if (Boolean.TRUE.equals(success)) {
+                    Toast.makeText(addAlbumActivity.this, "Album added successfully!", Toast.LENGTH_SHORT).show();
+                    addAlbumActivity.this.finish();
+                }
             }
         });
-
-        viewModel.getErrorMessage().observe(this, error -> {
-            if (error != null && !error.isEmpty()) {
-                Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
+        viewModel.getErrorMessage().observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String error) {
+                if (error != null && !error.isEmpty()) {
+                    Toast.makeText(addAlbumActivity.this, error, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if(Boolean.TRUE.equals(aBoolean)){
+                    progressBar.setVisibility(View.VISIBLE);
+                }else{
+                    progressBar.setVisibility(View.GONE);
+                }
             }
         });
     }

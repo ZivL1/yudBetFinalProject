@@ -195,7 +195,14 @@
                 android:textColor="#F9FAFB"
                 android:textColorHint="#9CA3AF"
                 android:textSize="14sp" />
-
+            <ProgressBar
+                android:id="@+id/progressBarAdd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginVertical="12dp"
+                android:indeterminateTint="#7C3AED"
+                android:visibility="gone" />
             <!-- Spotify Link -->
             <TextView
                 android:layout_width="wrap_content"

@@ -179,6 +179,14 @@
                 android:layout_height="1dp"
                 android:layout_marginVertical="24dp"
                 android:background="#2A2A32" />
+            <ProgressBar
+                android:id="@+id/progressBarViewComments"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginVertical="12dp"
+                android:indeterminateTint="#7C3AED"
+                android:visibility="gone" />
 
             <!-- Rating & Comment Input Section -->
             <LinearLayout

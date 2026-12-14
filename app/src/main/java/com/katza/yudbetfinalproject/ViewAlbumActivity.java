@@ -11,6 +11,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -47,6 +48,7 @@ public class ViewAlbumActivity extends AppCompatActivity {
     private RecyclerView rvComments;
     private CommentAdapter commentAdapter;
     private CommentViewModel commentViewModel;
+    private ProgressBar progressBar;
 
     // Firebase Auth & Firestore (to get current user's ID and username)
     private final FirebaseAuth mAuth = FirebaseAuth.getInstance();
@@ -91,6 +93,7 @@ public class ViewAlbumActivity extends AppCompatActivity {
         etCommentInput = findViewById(R.id.etComment);
         btnPostComment = findViewById(R.id.btnSubmitReview);
         rvComments = findViewById(R.id.rvReviews);
+        progressBar = findViewById(R.id.progressBarViewComments);
     }
 
     private void receiveAlbumFromIntent() {
@@ -162,6 +165,25 @@ public class ViewAlbumActivity extends AppCompatActivity {
             @Override
             public void onChanged(List<Comment> comments) {
                 commentAdapter.setComments(comments);
+            }
+        });
+        commentViewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if(aBoolean){
+                    progressBar.setVisibility(View.VISIBLE);
+                }else{
+                    progressBar.setVisibility(View.GONE);
+                }
+                btnPostComment.setEnabled(!aBoolean);
+            }
+        });
+        commentViewModel.getErrorMessage().observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                if(s!=null&&!s.isEmpty()) {
+                    Toast.makeText(ViewAlbumActivity.this, s, Toast.LENGTH_SHORT).show();
+                }
             }
         });
 

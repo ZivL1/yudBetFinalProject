@@ -17,13 +17,22 @@ public class AddAlbumViewModel extends ViewModel {
 
     private final MutableLiveData<Boolean> isSuccess = new MutableLiveData<>(false);
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
 
     public LiveData<Boolean> getIsSuccess() { return isSuccess; }
     public LiveData<String> getErrorMessage() { return errorMessage; }
 
+    public LiveData<Boolean> getIsLoading() {
+        return isLoading;
+    }
+
     public void saveAlbum(String name, String releaseDate, String genresInput,
                           String songsCountInput, String recordLabel,
                           String spotifyLink, String appleMusicLink, String imageUrl) {
+        if(Boolean.TRUE.equals(isLoading.getValue())){
+            return;
+        }
+
 
         String safeName = "";
         if (name != null) {
@@ -142,6 +151,8 @@ public class AddAlbumViewModel extends ViewModel {
             return;
         }
 
+        isLoading.setValue(true);
+        errorMessage.setValue("");
         Album album = new Album(
                 null,
                 null,
@@ -156,6 +167,6 @@ public class AddAlbumViewModel extends ViewModel {
                 null
         );
 
-        repository.addAlbum(album, isSuccess, errorMessage);
+        repository.addAlbum(album, isSuccess,isLoading, errorMessage);
     }
 }
