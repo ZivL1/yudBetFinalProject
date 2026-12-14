@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -32,6 +33,7 @@ public class BandAuthActivity extends AppCompatActivity {
     TextView tvArtistAuthStatus, tvToUserAuth;
     EditText etEmail, etPass;
     private AuthViewModel viewModel;
+    ProgressBar progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +54,8 @@ public class BandAuthActivity extends AppCompatActivity {
         viewModel.getUiState().observe(this, new Observer<AuthUiState>() {
             @Override
             public void onChanged(AuthUiState state) {
-                tvArtistAuthStatus.setText(state.statusMessage != null ? state.statusMessage : "");
+                if (state.statusMessage != null) tvArtistAuthStatus.setText(state.statusMessage);
+                else tvArtistAuthStatus.setText("");
 
                 if ("MAIN".equals(state.nextDestination)) {
                     BandAuthActivity.this.startActivity(new Intent(BandAuthActivity.this, MainActivity.class));
@@ -63,6 +66,20 @@ public class BandAuthActivity extends AppCompatActivity {
                 }
             }
         });
+        viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                btnRegister.setEnabled(!aBoolean);
+                btnSignIn.setEnabled(!aBoolean);
+                tvToUserAuth.setEnabled(!aBoolean);
+                if(aBoolean){
+                    progressBar.setVisibility(View.VISIBLE);
+                }else{
+                    progressBar.setVisibility(View.GONE);
+                }
+            }
+        });
+
     }
 
 
@@ -102,6 +119,7 @@ public class BandAuthActivity extends AppCompatActivity {
         etPass = findViewById(R.id.etPassAuthBand);
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         viewModel.setAccountType("BAND");
+        progressBar = findViewById(R.id.progressBarBandAuth);
     }
 
 

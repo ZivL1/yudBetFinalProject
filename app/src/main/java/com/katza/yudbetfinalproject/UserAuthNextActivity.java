@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -24,6 +25,7 @@ public class UserAuthNextActivity extends AppCompatActivity {
     private EditText etUsername, etFullName;
     private DatePicker dpBirthDate;
     private UserAuthNextViewModel viewModel;
+    private ProgressBar progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +48,7 @@ public class UserAuthNextActivity extends AppCompatActivity {
         etUsername = findViewById(R.id.etUsername);
         etFullName = findViewById(R.id.etFullName);
         dpBirthDate = findViewById(R.id.dpBirthDate);
+        progressBar = findViewById(R.id.progressBarUserAuthNext);
 
         viewModel = new ViewModelProvider(this).get(UserAuthNextViewModel.class);
     }
@@ -82,6 +85,17 @@ public class UserAuthNextActivity extends AppCompatActivity {
                     Toast.makeText(UserAuthNextActivity.this, "Account created successfully", Toast.LENGTH_SHORT).show();
                     UserAuthNextActivity.this.startActivity(new Intent(UserAuthNextActivity.this, MainActivity.class));
                     UserAuthNextActivity.this.finish();
+                }
+            }
+        });
+        viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                btnFinishUserAuth.setEnabled(!aBoolean);
+                if (aBoolean){
+                    progressBar.setVisibility(View.VISIBLE);
+                }else{
+                    progressBar.setVisibility(View.GONE);
                 }
             }
         });

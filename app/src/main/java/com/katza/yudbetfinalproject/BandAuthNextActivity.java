@@ -2,8 +2,10 @@ package com.katza.yudbetfinalproject;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -11,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.katza.yudbetfinalproject.viewmodels.BandAuthNextViewModel;
@@ -20,6 +23,7 @@ public class BandAuthNextActivity extends AppCompatActivity {
     private Button btnFinishBandAuth;
     private EditText etLink, etAbout, etRecord, etCountry, etGenre, etNumOfAlbums, etFormationyear, etBandName;
     private BandAuthNextViewModel viewModel;
+    private ProgressBar progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +51,7 @@ public class BandAuthNextActivity extends AppCompatActivity {
         etNumOfAlbums = findViewById(R.id.etNumOfAlbums);
         etFormationyear = findViewById(R.id.etFormationyear);
         etBandName = findViewById(R.id.etBandName);
+        progressBar = findViewById(R.id.progressBarBandAuthNext);
 
         viewModel = new ViewModelProvider(this).get(BandAuthNextViewModel.class);
     }
@@ -65,17 +70,34 @@ public class BandAuthNextActivity extends AppCompatActivity {
     }
 
     private void observeViewModel() {
-        viewModel.getErrorMessage().observe(this, msg -> {
-            if (msg != null && !msg.isEmpty()) {
-                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        viewModel.getErrorMessage().observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String msg) {
+                if (msg != null && !msg.isEmpty()) {
+                    Toast.makeText(BandAuthNextActivity.this, msg, Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
-        viewModel.getSaveSuccess().observe(this, success -> {
-            if (Boolean.TRUE.equals(success)) {
-                Toast.makeText(this, "Account created successfully", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(BandAuthNextActivity.this, MainActivity.class));
-                finish();
+        viewModel.getSaveSuccess().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean success) {
+                if (Boolean.TRUE.equals(success)) {
+                    Toast.makeText(BandAuthNextActivity.this, "Account created successfully", Toast.LENGTH_SHORT).show();
+                    BandAuthNextActivity.this.startActivity(new Intent(BandAuthNextActivity.this, MainActivity.class));
+                    BandAuthNextActivity.this.finish();
+                }
+            }
+        });
+        viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if(aBoolean){
+                    progressBar.setVisibility(View.VISIBLE);
+                }else{
+                    progressBar.setVisibility(View.GONE);
+                }
+                btnFinishBandAuth.setEnabled(!aBoolean);
             }
         });
     }

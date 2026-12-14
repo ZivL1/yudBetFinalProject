@@ -15,6 +15,7 @@ public class UserAuthNextViewModel extends ViewModel {
     private final AuthProfileRepository repository = AuthProfileRepository.getInstance();
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>("");
     private final MutableLiveData<Boolean> saveSuccess = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
 
     public LiveData<String> getErrorMessage() {
         return errorMessage;
@@ -23,8 +24,13 @@ public class UserAuthNextViewModel extends ViewModel {
     public LiveData<Boolean> getSaveSuccess() {
         return saveSuccess;
     }
+    public LiveData<Boolean> getIsLoading(){return isLoading;}
 
     public void submitUserInfo(String fullName, String username, int day, int month, int year) {
+        if(Boolean.TRUE.equals(isLoading.getValue())) {
+            return;
+        }
+
         String trimmedName = fullName != null ? fullName.trim() : "";
         String trimmedUsername = username != null ? username.trim() : "";
 
@@ -34,6 +40,7 @@ public class UserAuthNextViewModel extends ViewModel {
         }
 
         errorMessage.setValue("");
+        isLoading.setValue(true);
 
         Map<String, Object> userMap = new HashMap<>();
         userMap.put("username", trimmedUsername);
@@ -47,11 +54,14 @@ public class UserAuthNextViewModel extends ViewModel {
             @Override
             public void onSuccess() {
                 saveSuccess.postValue(true);
+                isLoading.setValue(false);
+
             }
 
             @Override
             public void onError(String message) {
                 errorMessage.postValue(message);
+                isLoading.setValue(false);
             }
         });
     }

@@ -16,6 +16,7 @@ public class BandAuthNextViewModel extends ViewModel {
 
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>("");
     private final MutableLiveData<Boolean> saveSuccess = new MutableLiveData<>(false);
+    private  final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
 
     public LiveData<String> getErrorMessage() {
         return errorMessage;
@@ -24,9 +25,14 @@ public class BandAuthNextViewModel extends ViewModel {
     public LiveData<Boolean> getSaveSuccess() {
         return saveSuccess;
     }
+    public LiveData<Boolean> getIsLoading(){return isLoading;}
 
     public void submitBandInfo(String link, String about, String record, String country,
                                String genre, String numOfAlbums, String formationYear, String bandName) {
+        if(Boolean.TRUE.equals(isLoading.getValue())){
+            return;
+        }
+
         String tLink = link != null ? link.trim() : "";
         String tAbout = about != null ? about.trim() : "";
         String tRecord = record != null ? record.trim() : "";
@@ -42,6 +48,7 @@ public class BandAuthNextViewModel extends ViewModel {
             return;
         }
 
+        isLoading.setValue(true);
         errorMessage.setValue("");
 
         Map<String, Object> userMap = new HashMap<>();
@@ -59,11 +66,14 @@ public class BandAuthNextViewModel extends ViewModel {
             @Override
             public void onSuccess() {
                 saveSuccess.postValue(true);
+                isLoading.setValue(false);
+                errorMessage.setValue("");
             }
 
             @Override
             public void onError(String message) {
                 errorMessage.postValue(message);
+                isLoading.setValue(false);
             }
         });
     }
