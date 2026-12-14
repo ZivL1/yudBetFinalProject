@@ -4,8 +4,11 @@ import static android.view.View.VISIBLE;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -44,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
     AlbumAdapter albumAdapter;
     LoadAlbumViewModel albumViewModel;
     ProgressBar progressBar;
+    EditText searchBar;
 
     @Override  
     protected void onCreate(Bundle savedInstanceState) {
@@ -113,6 +117,18 @@ public class MainActivity extends AppCompatActivity {
                 //startActivity(new Intent(MainActivity.this, ViewAlbumActivity.class));
             }
         });
+        searchBar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                albumViewModel.searchAlbums(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) { }
+        });
     }
 
     private void initviews() {
@@ -120,6 +136,7 @@ public class MainActivity extends AppCompatActivity {
         btnAddAlbum = findViewById(R.id.btnAddAlbum);
         rvAlbums = findViewById(R.id.rvAlbums);
         progressBar = findViewById(R.id.progressBarMain);
+        searchBar = findViewById(R.id.etSearch);
     }
 
     @Override

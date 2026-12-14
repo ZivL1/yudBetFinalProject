@@ -76,8 +76,8 @@ public class AlbumRepository {
                     }
                 });
     }
-    public void fetchAllAlbums(MutableLiveData<List<Album>> albumsLiveData, MutableLiveData<Boolean> isLoading, MutableLiveData<String> errorMessage) {
-        db.collection("albums")
+    public void fetchAllAlbums(List<Album> allAlbums,MutableLiveData<List<Album>> albumsLiveData, MutableLiveData<Boolean> isLoading, MutableLiveData<String> errorMessage) {
+        db.collection(ALBUMS_COLLECTION)
                 .get()
                 .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
                     @Override
@@ -93,6 +93,8 @@ public class AlbumRepository {
                                 albumList.add(album);
                             }
                         }
+                        allAlbums.clear();
+                        allAlbums.addAll(albumList);
                         albumsLiveData.setValue(albumList);
                         isLoading.setValue(false);
                         errorMessage.setValue("");
@@ -101,6 +103,7 @@ public class AlbumRepository {
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
+                        allAlbums.clear();
                         albumsLiveData.setValue(new ArrayList<>());
                         isLoading.setValue(false);
                         errorMessage.setValue(e.getMessage());
