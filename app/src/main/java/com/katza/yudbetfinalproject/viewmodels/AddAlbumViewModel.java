@@ -59,13 +59,13 @@ public class AddAlbumViewModel extends ViewModel {
             safeRecordLabel = recordLabel.trim();
         }
 
-        String safeSpotifyLink = "";
-        if (spotifyLink != null) {
+        String safeSpotifyLink = "spotify.com";
+        if (spotifyLink != null&& spotifyLink.toLowerCase().contains(safeSpotifyLink)) {
             safeSpotifyLink = spotifyLink.trim();
         }
 
-        String safeAppleMusicLink = "";
-        if (appleMusicLink != null) {
+        String safeAppleMusicLink = "music.apple.com";
+        if (appleMusicLink != null&& appleMusicLink.toLowerCase().contains(safeAppleMusicLink)) {
             safeAppleMusicLink = appleMusicLink.trim();
         }
 

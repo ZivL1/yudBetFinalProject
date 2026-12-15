@@ -5,11 +5,12 @@ import java.io.Serializable;
 
 public class Album implements Serializable {
     private List<String> genres;
-    private int numberOfSongs;
+    private int numberOfSongs, averageRating;
     private String appleMusicLink, imageUrl,spotifyLink,recordLabel,releaseDate,albumName,bandId,albumId,bandName;
 
     // Required empty constructor for Firebase Firestore
     public Album() {
+        averageRating = 3;
     }
 
     public Album(String albumId, String bandId, String albumName, String releaseDate,
@@ -26,9 +27,19 @@ public class Album implements Serializable {
         this.appleMusicLink = appleMusicLink;
         this.imageUrl = imageUrl;
         this.bandName = bandName;
+        averageRating = 3;
     }
 
     // Getters and Setters (required by Firestore)
+
+
+    public int getAverageRating() {
+        return averageRating;
+    }
+
+    public void setAverageRating(int averageRating) {
+        this.averageRating = averageRating;
+    }
 
     public String getBandName() {
         return bandName;

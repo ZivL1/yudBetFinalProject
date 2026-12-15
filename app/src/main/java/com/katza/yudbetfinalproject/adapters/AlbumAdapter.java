@@ -48,6 +48,7 @@ public class AlbumAdapter extends RecyclerView.Adapter<AlbumViewHolder> {
 
         holder.tvAlbumName.setText(album.getAlbumName()); // using holder so instead of doing findViewById every time you scroll away and back, it does it once and remembers the view
         holder.tvBandName.setText(album.getBandName());
+        holder.tvRating.setText("★ " + album.getAverageRating());
 
         // Always include an 'else' when binding recycled views so old data from a previous row doesn't get left behind
         if (album.getGenres() != null && !album.getGenres().isEmpty()) {
