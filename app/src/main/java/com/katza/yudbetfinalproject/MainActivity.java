@@ -6,10 +6,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.PopupWindow;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -48,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
     LoadAlbumViewModel albumViewModel;
     ProgressBar progressBar;
     EditText searchBar;
+    TextView btnToggleFilter;
 
     @Override  
     protected void onCreate(Bundle savedInstanceState) {
@@ -129,6 +134,68 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable s) { }
         });
+        btnToggleFilter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showFilterMenu(view);
+            }
+        });
+    }
+
+    private void showFilterMenu(View anchor) {
+        View popupView = LayoutInflater.from(this).inflate(R.layout.popup_star_filter,null);
+
+        PopupWindow popupWindow = new PopupWindow(popupView, ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT,true);
+        popupView.findViewById(R.id.optAll).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(null);
+                popupWindow.dismiss();
+            }
+        });
+        popupView.findViewById(R.id.opt1Stars).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(1);
+                popupWindow.dismiss();
+            }
+        });
+        popupView.findViewById(R.id.opt2Stars).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(2);
+                popupWindow.dismiss();
+            }
+        });
+        popupView.findViewById(R.id.opt3Stars).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(3);
+                popupWindow.dismiss();
+            }
+        });
+        popupView.findViewById(R.id.opt4Stars).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(4);
+                popupWindow.dismiss();
+            }
+        });
+        popupView.findViewById(R.id.opt5Stars).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(5);
+                popupWindow.dismiss();
+            }
+        });
+        popupView.findViewById(R.id.opt0Stars).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                albumViewModel.filterByRating(0);
+                popupWindow.dismiss();
+            }
+        });
+        popupWindow.showAsDropDown(anchor, 0, 8);
     }
 
     private void initviews() {
@@ -137,6 +204,7 @@ public class MainActivity extends AppCompatActivity {
         rvAlbums = findViewById(R.id.rvAlbums);
         progressBar = findViewById(R.id.progressBarMain);
         searchBar = findViewById(R.id.etSearch);
+        btnToggleFilter = findViewById(R.id.btnToggleFilter);
     }
 
     @Override

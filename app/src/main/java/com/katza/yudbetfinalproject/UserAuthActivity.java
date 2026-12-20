@@ -74,10 +74,11 @@ public class UserAuthActivity extends AppCompatActivity {
         viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean aBoolean) {
-                btnRegister.setEnabled(!aBoolean);
-                btnSignIn.setEnabled(!aBoolean);
-                tvToArtistAuth.setEnabled(!aBoolean);
-                if (aBoolean){
+                boolean isLoading = Boolean.TRUE.equals(aBoolean);
+                btnRegister.setEnabled(!isLoading);
+                btnSignIn.setEnabled(!isLoading);
+                tvToArtistAuth.setEnabled(!isLoading);
+                if (isLoading){
                     progressBar.setVisibility(View.VISIBLE);
                 }else{
                     progressBar.setVisibility(View.GONE);

@@ -92,12 +92,13 @@ public class BandAuthNextActivity extends AppCompatActivity {
         viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean aBoolean) {
-                if(aBoolean){
+                boolean isLoading = Boolean.TRUE.equals(aBoolean);
+                if(isLoading){
                     progressBar.setVisibility(View.VISIBLE);
                 }else{
                     progressBar.setVisibility(View.GONE);
                 }
-                btnFinishBandAuth.setEnabled(!aBoolean);
+                btnFinishBandAuth.setEnabled(!isLoading);
             }
         });
     }

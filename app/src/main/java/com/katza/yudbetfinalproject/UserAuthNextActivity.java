@@ -91,8 +91,9 @@ public class UserAuthNextActivity extends AppCompatActivity {
         viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean aBoolean) {
-                btnFinishUserAuth.setEnabled(!aBoolean);
-                if (aBoolean){
+                boolean isLoading = Boolean.TRUE.equals(aBoolean);
+                btnFinishUserAuth.setEnabled(!isLoading);
+                if (isLoading){
                     progressBar.setVisibility(View.VISIBLE);
                 }else{
                     progressBar.setVisibility(View.GONE);

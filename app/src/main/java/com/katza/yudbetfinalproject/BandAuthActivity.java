@@ -69,10 +69,11 @@ public class BandAuthActivity extends AppCompatActivity {
         viewModel.getIsLoading().observe(this, new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean aBoolean) {
-                btnRegister.setEnabled(!aBoolean);
-                btnSignIn.setEnabled(!aBoolean);
-                tvToUserAuth.setEnabled(!aBoolean);
-                if(aBoolean){
+                boolean isLoading = Boolean.TRUE.equals(aBoolean);
+                btnRegister.setEnabled(!isLoading);
+                btnSignIn.setEnabled(!isLoading);
+                tvToUserAuth.setEnabled(!isLoading);
+                if(isLoading){
                     progressBar.setVisibility(View.VISIBLE);
                 }else{
                     progressBar.setVisibility(View.GONE);

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="160dp"
+    android:layout_height="wrap_content"
+    android:background="#1E1E24"
+    android:elevation="8dp"
+    android:orientation="vertical"
+    android:paddingVertical="6dp">
+
+    <TextView
+        android:id="@+id/optAll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="All Ratings"
+        android:textColor="#F9FAFB"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/opt5Stars"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="★ 5 Stars"
+        android:textColor="#FBBF24"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/opt4Stars"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="★ 4 Stars"
+        android:textColor="#FBBF24"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/opt3Stars"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="★ 3 Stars"
+        android:textColor="#FBBF24"
+        android:textSize="14sp" />
+    <TextView
+        android:id="@+id/opt2Stars"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="★ 2 Stars"
+        android:textColor="#FBBF24"
+        android:textSize="14sp" />
+    <TextView
+        android:id="@+id/opt1Stars"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="★ 1 Stars"
+        android:textColor="#FBBF24"
+        android:textSize="14sp" />
+    <TextView
+        android:id="@+id/opt0Stars"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="12dp"
+        android:text="★ 0 Stars"
+        android:textColor="#FBBF24"
+        android:textSize="14sp" />
+
+</LinearLayout>

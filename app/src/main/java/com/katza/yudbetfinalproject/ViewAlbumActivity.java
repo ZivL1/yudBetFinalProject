@@ -17,6 +17,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -31,6 +34,7 @@ import com.katza.yudbetfinalproject.models.Album;
 import com.katza.yudbetfinalproject.models.Comment;
 import com.katza.yudbetfinalproject.utils.ImageUtils;
 import com.katza.yudbetfinalproject.viewmodels.CommentViewModel;
+import com.katza.yudbetfinalproject.viewmodels.LikeViewModel;
 
 import java.util.List;
 
@@ -39,7 +43,7 @@ public class ViewAlbumActivity extends AppCompatActivity {
     private Album currentAlbum;
     private ImageView ivAlbumCover;
     private TextView tvAlbumName, tvBandName, tvReleaseDate, tvNumberOfSongs, tvRecordLabel, tvGenres;
-    private ImageButton btnBack, btnAppleMusic, btnSpotify;
+    private ImageButton btnBack, btnAppleMusic, btnSpotify,btnAddToLike;
 
     // Comment UI & MVVM components
     private RatingBar rbUserRating;
@@ -49,6 +53,8 @@ public class ViewAlbumActivity extends AppCompatActivity {
     private CommentAdapter commentAdapter;
     private CommentViewModel commentViewModel;
     private ProgressBar progressBar;
+    private LikeViewModel likeViewModel;
+
 
     // Firebase Auth & Firestore (to get current user's ID and username)
     private final FirebaseAuth mAuth = FirebaseAuth.getInstance();
@@ -61,18 +67,64 @@ public class ViewAlbumActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_album);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         initViews();
         receiveAlbumFromIntent();
+
 
         if (currentAlbum != null) {
             populateAlbumData();
             fetchCurrentUserDetails();
             setupCommentsSection();
+            setUpLikedSection();
             setupListeners();
         } else {
             Toast.makeText(this, "Error loading album", Toast.LENGTH_SHORT).show();
             finish();
+        }
+    }
+
+    private void setUpLikedSection() {
+        likeViewModel = new ViewModelProvider(this).get(LikeViewModel.class);
+        likeViewModel.getIsLiked().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                if(Boolean.TRUE.equals(aBoolean)){
+                    btnAddToLike.setImageResource(R.drawable.liked);
+                }else{
+                    btnAddToLike.setImageResource(R.drawable.unliked);
+                }
+            }
+        });
+        likeViewModel.getIsLoading().observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean aBoolean) {
+                boolean isLoading = Boolean.TRUE.equals(aBoolean);
+                if(isLoading){
+                    progressBar.setVisibility(View.VISIBLE);
+                }
+                else{
+                    progressBar.setVisibility(View.GONE);
+                }
+                btnAddToLike.setEnabled(!isLoading);
+                btnPostComment.setEnabled(!isLoading);
+            }
+        });
+        likeViewModel.getErrorMessage().observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                if(s!=null && !s.isEmpty()){
+                    Toast.makeText(ViewAlbumActivity.this, s, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        if(currentAlbum.getAlbumId()!=null){
+            likeViewModel.checkIfLiked(currentAlbum.getAlbumId());
         }
     }
 
@@ -87,6 +139,7 @@ public class ViewAlbumActivity extends AppCompatActivity {
         tvNumberOfSongs = findViewById(R.id.tvNumberOfSongs);
         tvRecordLabel = findViewById(R.id.tvRecordLabel);
         tvGenres = findViewById(R.id.tvGenres);
+        btnAddToLike = findViewById(R.id.btnAddToLike);
 
         // Comment Views
         rbUserRating = findViewById(R.id.rbUserRating);
@@ -194,6 +247,12 @@ public class ViewAlbumActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        btnAddToLike.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                likeViewModel.toggleLike(currentAlbum);
+            }
+        });
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
