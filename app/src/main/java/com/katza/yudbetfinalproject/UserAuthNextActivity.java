@@ -19,7 +19,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.katza.yudbetfinalproject.viewmodels.UserAuthNextViewModel;
 
-public class UserAuthNextActivity extends AppCompatActivity {
+public class UserAuthNextActivity extends BaseActivity {
 
     private Button btnFinishUserAuth;
     private EditText etUsername, etFullName;

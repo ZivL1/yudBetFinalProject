@@ -18,7 +18,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.katza.yudbetfinalproject.viewmodels.BandAuthNextViewModel;
 
-public class BandAuthNextActivity extends AppCompatActivity {
+public class BandAuthNextActivity extends BaseActivity {
 
     private Button btnFinishBandAuth;
     private EditText etLink, etAbout, etRecord, etCountry, etGenre, etNumOfAlbums, etFormationyear, etBandName;

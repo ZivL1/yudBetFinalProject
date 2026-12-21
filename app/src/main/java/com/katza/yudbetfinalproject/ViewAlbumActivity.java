@@ -1,13 +1,19 @@
 package com.katza.yudbetfinalproject;
 
+import android.Manifest;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -35,15 +41,18 @@ import com.katza.yudbetfinalproject.models.Comment;
 import com.katza.yudbetfinalproject.utils.ImageUtils;
 import com.katza.yudbetfinalproject.viewmodels.CommentViewModel;
 import com.katza.yudbetfinalproject.viewmodels.LikeViewModel;
+import com.katza.yudbetfinalproject.viewmodels.ReminderViewModel;
 
+import java.util.Calendar;
 import java.util.List;
 
-public class ViewAlbumActivity extends AppCompatActivity {
+public class ViewAlbumActivity extends BaseActivity {
 
     private Album currentAlbum;
     private ImageView ivAlbumCover;
     private TextView tvAlbumName, tvBandName, tvReleaseDate, tvNumberOfSongs, tvRecordLabel, tvGenres;
-    private ImageButton btnBack, btnAppleMusic, btnSpotify,btnAddToLike;
+    private ImageButton btnBack, btnAppleMusic, btnSpotify, btnAddToLike, btnAddReminder;
+    private ReminderViewModel reminderViewModel;
 
     // Comment UI & MVVM components
     private RatingBar rbUserRating;
@@ -82,11 +91,58 @@ public class ViewAlbumActivity extends AppCompatActivity {
             fetchCurrentUserDetails();
             setupCommentsSection();
             setUpLikedSection();
+            setupReminderSection();
             setupListeners();
         } else {
             Toast.makeText(this, "Error loading album", Toast.LENGTH_SHORT).show();
             finish();
         }
+    }
+
+    private void setupReminderSection() {
+        reminderViewModel = new ViewModelProvider(this).get(ReminderViewModel.class);
+
+        reminderViewModel.getStatusMessage().observe(this, message -> {
+            if (message != null && !message.isEmpty()) {
+                Toast.makeText(ViewAlbumActivity.this, message, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        reminderViewModel.getNeedExactAlarmPermission().observe(this, needsPermission -> {
+            if (Boolean.TRUE.equals(needsPermission) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                reminderViewModel.clearPermissionFlag();
+                Intent settingsIntent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                startActivity(settingsIntent);
+            }
+        });
+    }
+    private void showDateTimePicker() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+                return;
+            }
+        }
+
+        Calendar calendar = Calendar.getInstance();
+        new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
+            calendar.set(Calendar.YEAR, year);
+            calendar.set(Calendar.MONTH, month);
+            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+
+            new TimePickerDialog(this, (timeView, hourOfDay, minute) -> {
+                calendar.set(Calendar.HOUR_OF_DAY, hourOfDay);
+                calendar.set(Calendar.MINUTE, minute);
+                calendar.set(Calendar.SECOND, 0);
+
+                reminderViewModel.scheduleAlbumReminder(
+                        calendar.getTimeInMillis(),
+                        currentAlbum.getAlbumName()
+                );
+            }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show();
+
+        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show();
     }
 
     private void setUpLikedSection() {
@@ -140,6 +196,7 @@ public class ViewAlbumActivity extends AppCompatActivity {
         tvRecordLabel = findViewById(R.id.tvRecordLabel);
         tvGenres = findViewById(R.id.tvGenres);
         btnAddToLike = findViewById(R.id.btnAddToLike);
+        btnAddReminder = findViewById(R.id.btnAddReminder);
 
         // Comment Views
         rbUserRating = findViewById(R.id.rbUserRating);
@@ -293,6 +350,12 @@ public class ViewAlbumActivity extends AppCompatActivity {
                 etCommentInput.setText("");
                 rbUserRating.setRating(5);
                 Toast.makeText(ViewAlbumActivity.this, "Review posted!", Toast.LENGTH_SHORT).show();
+            }
+        });
+        btnAddReminder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showDateTimePicker();
             }
         });
     }

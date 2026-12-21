@@ -27,7 +27,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.katza.yudbetfinalproject.viewmodels.AuthUiState;
 import com.katza.yudbetfinalproject.viewmodels.AuthViewModel;
 
-public class BandAuthActivity extends AppCompatActivity {
+public class BandAuthActivity extends BaseActivity {
 
     Button btnRegister, btnSignIn;
     TextView tvArtistAuthStatus, tvToUserAuth;

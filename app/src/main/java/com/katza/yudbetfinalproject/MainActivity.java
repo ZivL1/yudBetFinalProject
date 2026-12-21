@@ -41,7 +41,7 @@ import com.katza.yudbetfinalproject.viewmodels.LoadAlbumViewModel;
 
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
     private FirebaseAuth mAuth = FirebaseAuth.getInstance();
     private FirebaseFirestore db = FirebaseFirestore.getInstance();
     String USER_COLLECTION_NAME = "users";

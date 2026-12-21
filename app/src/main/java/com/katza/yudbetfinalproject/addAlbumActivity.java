@@ -29,7 +29,7 @@ import com.katza.yudbetfinalproject.viewmodels.AddAlbumViewModel;
 
 import java.io.IOException;
 
-public class addAlbumActivity extends AppCompatActivity {
+public class addAlbumActivity extends BaseActivity {
 
     private ImageView ivAlbumCover;
     private TextView tvUploadImage;

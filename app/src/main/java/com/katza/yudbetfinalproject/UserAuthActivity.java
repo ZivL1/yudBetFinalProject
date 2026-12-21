@@ -28,7 +28,7 @@ import com.katza.yudbetfinalproject.viewmodels.AuthViewModel;
 
 import kotlin.TuplesKt;
 
-public class UserAuthActivity extends AppCompatActivity {
+public class UserAuthActivity extends BaseActivity {
 
     Button btnRegister, btnSignIn;
     TextView tvUserAuthStatus, tvToArtistAuth;
