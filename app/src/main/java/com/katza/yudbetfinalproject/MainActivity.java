@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -115,6 +116,30 @@ public class MainActivity extends BaseActivity {
     }
 
     private void initListeners() {
+        navBar.setSelectedItemId(R.id.nav_home);
+        navBar.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+                int id = menuItem.getItemId();
+                if(id== R.id.nav_home){
+                    return true;
+                }
+                if(id==R.id.nav_ai){
+                    //move to ai
+                    return true;
+                }
+                if(id==R.id.nav_friends){
+                    //move to friends
+                    return true;
+                }
+                if(id == R.id.nav_profile){
+                    //move to profile
+                    return true;
+                }
+                return false;
+            }
+        });
+
         btnAddAlbum.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
