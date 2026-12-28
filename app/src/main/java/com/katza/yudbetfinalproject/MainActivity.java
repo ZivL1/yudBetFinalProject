@@ -87,8 +87,14 @@ public class MainActivity extends BaseActivity {
             public void onChanged(Boolean aBoolean) {
                 if (Boolean.TRUE.equals(aBoolean)) {
                     progressBar.setVisibility(View.VISIBLE);
+                    navBar.setEnabled(false);
+                    btnAddAlbum.setEnabled(false);
+                    btnToggleFilter.setEnabled(false);
                 } else {
                     progressBar.setVisibility(View.GONE);
+                    navBar.setEnabled(true);
+                    btnAddAlbum.setEnabled(true);
+                    btnToggleFilter.setEnabled(true);
                 }
             }
         });
@@ -134,6 +140,7 @@ public class MainActivity extends BaseActivity {
                 }
                 if(id == R.id.nav_profile){
                     //move to profile
+                    startActivity(new Intent(MainActivity.this, ProfileActivity.class));
                     return true;
                 }
                 return false;
@@ -250,6 +257,11 @@ public class MainActivity extends BaseActivity {
             return;
 
         }
+
+        if (!isNetworkAvailable()) {
+            return;
+        }
+
         String uid = currentUser.getUid();
         db.collection(USER_COLLECTION_NAME) // or "users"
                 .document(uid)
@@ -260,6 +272,7 @@ public class MainActivity extends BaseActivity {
                         if (!documentSnapshot.exists()) {
                             startActivity(new Intent(MainActivity.this, UserAuthNextActivity.class));
                             finish();
+                            return;
                         }
                         if (documentSnapshot.getBoolean("isBand")){
                             btnAddAlbum.setVisibility(VISIBLE);

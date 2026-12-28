@@ -14,6 +14,7 @@ import com.katza.yudbetfinalproject.viewmodels.NetworkViewModel;
 
 public class BaseActivity extends AppCompatActivity {
     protected NetworkViewModel networkViewModel;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,8 +29,13 @@ public class BaseActivity extends AppCompatActivity {
         networkViewModel.getIsConnected().observe(this, isConnected -> {
             if (Boolean.FALSE.equals(isConnected)) {
                 Intent intent = new Intent(this, NoInternetActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(intent);
             }
         });
     }
+    protected boolean isNetworkAvailable() {
+        return networkViewModel != null && networkViewModel.isNetworkAvailable();
+    }
+
 }

@@ -4,7 +4,6 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.net.NetworkRequest;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -32,20 +31,33 @@ public class NetworkRepository {
         networkCallback = new ConnectivityManager.NetworkCallback() {
             @Override
             public void onAvailable(@NonNull Network network) {
-                isConnected.postValue(true);
-                if (listener != null) {
-                    listener.onConnectionAvailable();
-                }
+                notifyConnectionState(checkCurrentConnection(), listener);
             }
 
             @Override
             public void onLost(@NonNull Network network) {
-                isConnected.postValue(checkCurrentConnection());
-                if (listener != null) {
-                    listener.onConnectionLost();
-                }
+                notifyConnectionState(checkCurrentConnection(), listener);
+            }
+
+            @Override
+            public void onCapabilitiesChanged(@NonNull Network network, @NonNull NetworkCapabilities caps) {
+                boolean hasInternet =
+                        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                                && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+                notifyConnectionState(hasInternet, listener);
             }
         };
+    }
+
+    private void notifyConnectionState(boolean connected, OnConnectionChangeListener listener) {
+        isConnected.postValue(connected);
+        if (listener != null) {
+            if (connected) {
+                listener.onConnectionAvailable();
+            } else {
+                listener.onConnectionLost();
+            }
+        }
     }
 
     public LiveData<Boolean> getIsConnected() {
@@ -56,10 +68,8 @@ public class NetworkRepository {
         if (connectivityManager == null || isRegistered) return;
 
         isConnected.setValue(checkCurrentConnection());
-        NetworkRequest request = new NetworkRequest.Builder()
-                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                .build();
-        connectivityManager.registerNetworkCallback(request, networkCallback);
+        // Tracks whichever network Android is currently routing traffic through
+        connectivityManager.registerDefaultNetworkCallback(networkCallback);
         isRegistered = true;
     }
 
@@ -82,6 +92,7 @@ public class NetworkRepository {
 
         NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(activeNetwork);
         return capabilities != null
-                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 }

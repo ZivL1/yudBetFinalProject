@@ -25,4 +25,7 @@ public class NetworkViewModel extends AndroidViewModel {
         super.onCleared();
         repository.stopMonitoring();
     }
+    public boolean isNetworkAvailable() {
+        return repository.checkCurrentConnection();
+    }
 }
